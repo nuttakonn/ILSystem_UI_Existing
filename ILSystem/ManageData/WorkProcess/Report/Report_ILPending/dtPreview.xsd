@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ds_Report" targetNamespace="http://tempuri.org/dtPreview.xsd" xmlns:mstns="http://tempuri.org/dtPreview.xsd" xmlns="http://tempuri.org/dtPreview.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ds_Report" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtPreviewSum">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="pending_code" type="xs:string" minOccurs="0" />
+              <xs:element name="pending_desc" type="xs:string" minOccurs="0" />
+              <xs:element name="case" type="xs:string" minOccurs="0" />
+              <xs:element name="Percent_Case" type="xs:string" minOccurs="0" />
+              <xs:element name="Loan_amt" type="xs:string" minOccurs="0" />
+              <xs:element name="Percent_Loan" type="xs:string" minOccurs="0" />
+              <xs:element name="Cont_amt" type="xs:string" minOccurs="0" />
+              <xs:element name="Percent_Cont" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtDetail">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="p1apdt" type="xs:string" minOccurs="0" />
+              <xs:element name="p1brn" type="xs:string" minOccurs="0" />
+              <xs:element name="p1apno" type="xs:string" minOccurs="0" />
+              <xs:element name="p1pram" type="xs:string" minOccurs="0" />
+              <xs:element name="p1coam" type="xs:string" minOccurs="0" />
+              <xs:element name="Processing" type="xs:string" minOccurs="0" />
+              <xs:element name="Pending_Date" type="xs:string" minOccurs="0" />
+              <xs:element name="Pending_Time" type="xs:string" minOccurs="0" />
+              <xs:element name="Pending_user" type="xs:string" minOccurs="0" />
+              <xs:element name="Pending_code" type="xs:string" minOccurs="0" />
+              <xs:element name="Pending_desc" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

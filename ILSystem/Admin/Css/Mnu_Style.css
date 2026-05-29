@@ -1,0 +1,133 @@
+.TopMenuGroup
+{
+	background-image: url('mBack.gif');
+	background-color:#FFFFFF;
+	border: #FFFFFF;
+	border-style:none;	
+	border-color:#FFFFFF;
+	font-weight:normal;
+	padding: 2px;
+}
+
+.SubMenuGroup
+{
+	color:#FFFFFF; 
+	background-image:none;
+	background-color:#FFFFFF;
+	border: Solid 1px #8A0A37;
+	border-style:solid;	
+	border-color:#989898;
+	padding: 3px;
+}
+
+.MenuItemTest
+{
+	background-color:#F27AA4;
+	border: 1px;
+	border-style:solid;	
+	border-color:#F1F1F1;	
+	font-weight:normal;
+	padding: 3px; 
+	cursor: hand;
+}
+
+.MenuItem
+{
+	
+	background-color:#F27AA4;
+	border: Solid 1px #8A0A37;
+	border-style:solid;	
+	border-color:#8A0A37;	
+	font-weight:normal;
+	font-size: 11pt;
+	color:#FFFFFF; 
+	padding: 3px; 
+	cursor: hand;
+}
+
+.MenuItem A
+{
+	color: #FFFFFF;
+	font-family: Verdana,Arial;
+	font-size: 11pt;
+	font-weight: normal;
+	text-decoration: none;
+	cursor: hand;
+}
+
+
+.MenuItemOver
+{
+	background-color: #CCCCCC;
+	border: 1px;
+	border-style: solid;
+	border-color: #989898;
+	padding: 3px;
+	cursor: hand;
+}
+
+.MenuItemOver A
+{
+	color: Black;
+	font-family: Verdana,Arial;
+	font-size:11pt;
+	font-weight: normal;
+	cursor: hand;
+	text-decoration: none;
+}
+
+.MenuItemSelected
+{
+	border-right: #8bb0db 1px solid;
+	padding-right: 2px;
+	border-top: #8bb0db 1px solid;
+	padding-left: 2px;
+	padding-bottom: 2px;
+	border-left: #8bb0db 1px solid;
+	cursor: hand;
+	padding-top: 2px;
+	border-bottom: #8bb0db 1px solid;
+	background-color: #d9eeff;
+}
+
+.MenuItemSelected A
+{
+	color: Black;
+	font-family: Verdana,Arial;
+	font-size: 11pt;
+	font-weight: normal;
+	cursor: hand;
+	text-decoration: none;
+}
+
+.MenuItemDisabled A
+{
+	font-weight: normal;
+	font-size: 11pt;
+	cursor: hand;
+	color: gray;
+	font-family: Verdana,Arial;
+	text-decoration: none;
+}
+
+.MenuItemDisabled
+{
+	background-color:#F27AA4;
+	border: 1px;
+	border-style:solid;	
+	border-color:#F27AA4;	
+	font-weight:normal;
+	padding: 3px; 
+}
+
+.ToolTip
+{
+	border: 1px;
+	border-style: solid;	
+	border-color: #000000; 
+	padding: 3px;	
+	background-color: #fff7da;
+	cursor: hand;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11pt;
+}

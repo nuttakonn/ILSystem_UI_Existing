@@ -1,0 +1,62 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="~/Admin/MasterSite/AdminSite.Master.cs" Inherits="EBWebTemplate.DesktopService.AdminSite" %>
+<%@ Register Src="../UIService/Menu/AdminMenu.ascx" TagName="AdminMenu" TagPrefix="uc1"  %>
+<%@ Register Src="~/Admin/UIService/Menu/AdminMenu.ascx" TagPrefix="uc2" TagName="AdminMenu" %>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+    <title>EasyBuy Web Application IT Admin Site [connect iSeries]</title>
+    <link href="../../Css/_Styles.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="../../Js/utility.js"></script>
+    
+</head>
+<body>
+    <form id="form1" runat="server" > <!-- onload="StartGlide()"Yellow color code '#fff222' -->
+    
+    <div id="header" 
+        style="background-image: url('~/Images/cal_bg_single.gif'); background-repeat: repeat;height:80px;">
+                
+    <span class="breadcrumb" id="spLabel" visible="true" runat="server">
+        <asp:LinkButton ID="lbtnSignOut" Text="SignOut" CommandArgument="SignOut" runat="server" OnCommand="lbtnSignOut_Command"></asp:LinkButton>  
+        &nbsp;
+        <asp:Label ID="lblUser" runat="Server" Font-Bold="True" ForeColor="Blue" Text='<%((UserInfo)Session["UserInfo"]).Username %>'></asp:Label>
+        <asp:Label ID="lblClientHost" runat="server" Font-Size="Small" ForeColor="Blue"></asp:Label>
+        <br/><br/> 
+        
+    </span>
+    <span class="title">
+        <asp:Image ID="Image1" runat="server" ImageUrl="~/Images/eblogo.gif" /></span>
+    </div >
+    <table width="100%">
+        <tr>
+            <td  >
+                <div>
+                    <uc2:AdminMenu runat="server" id="AdminMenu1" />
+                <br/>
+                <asp:ContentPlaceHolder ID="MainDesktopContent" runat="server">
+                    
+                    
+                </asp:ContentPlaceHolder>
+        </div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td>
+                <div style="clip: rect(auto, auto, auto, auto); text-align: center; font-size: small;">
+        <span id="Span1" title="© 2012  EasyBuy Public Company Limited. All rights reserved.">&copy;2012 EasyBuy Public Company Limited. All rights reserved.</span><a href="#header">Go top</a>
+    </div> 
+            </td>
+        </tr>
+    </table>
+            
+    
+    
+    </form>
+    
+     
+</body>
+    
+</html>

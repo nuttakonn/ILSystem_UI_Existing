@@ -1,0 +1,720 @@
+using System;
+using System.Data;
+using System.Diagnostics; 
+using System.Text;
+using System.Globalization;
+using System.Collections;  
+using System.Data.OleDb ;
+using EB_Service.Commons;
+using EB_Service.DAL;
+using EB_Service.ProxySecurity;
+using EB_Service.BLLService_TO;
+using IBM.Data.DB2.iSeries;
+
+
+
+namespace EB_Service.Admin.BusService
+{
+	/// <summary>
+	/// Summary description for ImportData.
+	/// </summary>
+	public class ImportData
+	{
+		private string m_Lib = EB_Service.Commons.AppConfig.HMLib;
+		private string m_LastError;
+		private const string m_TableName = "HMTB63";
+		private string m_ConnStr;
+		
+		private string m_UserID;
+		private string m_UserName;
+		private int m_RoleID;
+		
+		
+		private DateTimeFormatInfo m_DThai = new CultureInfo( "th-TH", false ).DateTimeFormat;
+
+		private ulong m_UdpDate = Convert.ToUInt32(DateTime.Now.ToString("yyMMdd"));
+		private ulong m_UdpTime = Convert.ToUInt32(DateTime.Now.ToString("HHmmss")); 
+		private string m_Program = "USERWEB";
+		private string m_User;
+		private string m_Wrkstn = "";
+
+		private string m_M20CNTSTR ;
+		private string m_M20RQD ;
+		private string m_M20RQU ;
+		private string m_M20TYP ;
+		private string m_M20REA ;
+		private string m_M20AUT ;
+		private string m_M20ADT ;
+		private string m_M20ATM ;
+		private string m_M20ASD ;
+		private string m_M20FCR ;
+		private string m_M20FCT ;
+		private string m_M20RUS ;
+		private string m_M21GBD ;
+		private string m_M21QUA ;
+		private string m_M21STP ;
+		private string m_M21STC ;
+		private string m_M21BUY ;
+		private string m_M21DEV ;
+		private string m_M21CCT ;
+		private string m_M21CRG ;
+		private string m_P0TNME ;
+		private string m_P0TSUR ;
+		private string m_P0TITC ;
+		private string m_ADDRESS1 ;
+		private string m_ADDRESS2 ;
+		private string m_P0TAMC ;
+		private string m_P0AMPC ;
+		private string m_P0PROC ;
+		private string m_P0ZIPC ;
+		private string m_P2MAK ;
+		private string m_P2MOD ;
+		private string m_M52CL ;
+		private string m_M52CH ;
+		private string m_M52EN ;
+		private string m_M52LI ;
+		private string m_P83WON ;
+		private string m_BOOKDATE ;
+		private string m_M20STS ;
+		private string m_P2BRN ;
+		private string m_M5INCO ;
+		private string m_P0MOBE ;
+		private string m_M20VID ;
+
+		private UserInfo m_UserInfo;
+
+        private As400DAL m_da400 = new As400DAL();
+
+
+		public ImportData()
+		{
+			m_DThai = new CultureInfo( "th-TH", false ).DateTimeFormat;
+			m_da400.AS400Lib = m_Lib;
+		}
+
+		#region "Properties"
+		public UserInfo UserInfomation 
+		{
+			set
+			{
+				m_UserInfo=value;
+				m_User = m_UserInfo.Username;
+				m_Wrkstn = m_UserInfo.LocalClient;
+				m_da400.UserName = m_UserInfo.Username;
+				m_da400.Password = m_UserInfo.Password;	
+				
+			}
+		}
+		public string Library 
+		{
+			get{return m_Lib;}
+			set
+			{
+				m_Lib=value;
+				m_da400.AS400Lib = m_Lib;
+			}
+		}
+		public string LastError 
+		{
+			get{return m_LastError;}
+			
+		}
+		public string TableName 
+		{
+			get{return m_TableName;}
+			
+		}
+		public string ConnStr 
+		{
+			get{return m_ConnStr;}
+			set{m_ConnStr=value;}
+		}
+		public string UserID 
+		{
+			get{return m_UserID;}
+			set{m_UserID=value;}
+		}
+		public string UserName 
+		{
+			get{return m_UserName;}
+			set{m_UserName=value;}
+		}
+
+		public int RoleID
+		{
+			get{return m_RoleID;}
+			set{m_RoleID=value;}
+		}
+		
+		public ulong UdpDate 
+		{
+			get{return m_UdpDate;}
+			set{m_UdpDate=value;}
+		}
+		public ulong UdpTime 
+		{
+			get{return m_UdpTime;}
+			set{m_UdpTime=value;}
+		}
+		public string Program 
+		{
+			get{return m_Program;}
+			set{m_Program=value;}
+		}
+		public string User 
+		{
+			get{return m_User;}
+			set{m_User=value;}
+		}
+		public string Wrkstn 
+		{
+			get{return m_Wrkstn;}
+			set{m_Wrkstn=value;}
+		}
+		public string M20CNTSTR 
+		{
+			get{return m_M20CNTSTR ;}
+			set{m_M20CNTSTR = value;}
+		}
+		public string M20RQD 
+		{
+			get{return m_M20RQD ;}
+			set{m_M20RQD = value;}
+		}
+		public string M20RQU
+		{
+			get{return m_M20RQU;}
+			set{m_M20RQU = value ;}
+		}
+		public string M20TYP
+		{
+			get{return m_M20TYP;}
+			set{m_M20TYP = value;}
+		}
+		public string M20REA 
+		{
+			get{return m_M20REA;}
+			set{m_M20REA = value;}
+		}
+		public string M20AUT 
+		{
+			get{return m_M20AUT;}
+			set{m_M20AUT = value;}
+		}
+		public string M20ADT
+		{
+			get{return m_M20ADT;}
+			set{m_M20ADT = value;}
+		}
+		public string M20ATM 
+		{
+			get{return m_M20ATM;}
+			set{m_M20ATM = value;}
+		}
+		public string M20ASD 
+		{
+			get{return m_M20ASD;}
+			set{m_M20ASD = value;}
+		}
+		public string M20FCR 
+		{
+			get{return m_M20FCR;}
+			set{m_M20FCR = value;}
+		}
+		public string M20FCT 
+		{
+			get{return m_M20FCT;}
+			set{m_M20FCT = value;}
+		}
+		public string M20RUS 
+		{
+			get{return m_M20RUS;}
+			set{m_M20RUS = value;}
+		}
+		public string M21GBD 
+		{
+			get{return m_M21GBD;}
+			set{m_M21GBD = value;}
+		}
+		public string M21QUA 
+		{
+			get{return m_M21QUA;}
+			set{m_M21QUA = value;}
+		}
+		public string M21STP 
+		{
+			get{return m_M21STP;}
+			set{m_M21STP = value;}
+		}
+		public string M21STC 
+		{
+			get{return m_M21STC;}
+			set{m_M21STC = value;}
+		}
+		public string M21BUY 
+		{
+			get{return m_M21BUY;}
+			set{m_M21BUY = value;}
+		}
+		public string M21DEV 
+		{
+			get{return m_M21DEV;}
+			set{m_M21DEV = value;}
+		}
+		public string M21CCT 
+		{
+			get{return m_M21CCT;}
+			set{m_M21CCT = value;}
+		}
+		public string M21CRG 
+		{
+			get{return m_M21CRG;}
+			set{m_M21CRG = value;}
+		}
+		public string P0TNME 
+		{
+			get{return m_P0TNME;}
+			set{m_P0TNME = value;}
+		}
+		public string P0TSUR 
+		{
+			get{return m_P0TSUR;}
+			set{m_P0TSUR = value;}
+		}
+		public string P0TITC 
+		{
+			get{return m_P0TITC;}
+			set{m_P0TITC = value;}
+		}
+		public string ADDRESS1 
+		{
+			get{return m_ADDRESS1;}
+			set{m_ADDRESS1 = value;}
+		}
+		public string ADDRESS2 
+		{
+			get{return m_ADDRESS2;}
+			set{m_ADDRESS2 = value;}
+		}
+		public string P0TAMC 
+		{
+			get{return m_P0TAMC;}
+			set{m_P0TAMC = value;}
+		}
+		public string P0AMPC 
+		{
+			get{return m_P0AMPC;}
+			set{m_P0AMPC = value;}
+		}
+		public string P0PROC 
+		{
+			get{return m_P0PROC;}
+			set{m_P0PROC = value;}
+		}
+		public string P0ZIPC 
+		{
+			get{return m_P0ZIPC;}
+			set{m_P0ZIPC = value;}
+		}
+		public string P2MAK 
+		{
+			get{return m_P2MAK;}
+			set{m_P2MAK = value;}
+		}
+		public string P2MOD 
+		{
+			get{return m_P2MOD;}
+			set{m_P2MOD = value;}
+		}
+		public string M52CL 
+		{
+			get{return m_M52CL;}
+			set{m_M52CL = value;}
+		}
+		public string M52CH 
+		{
+			get{return m_M52CH;}
+			set{m_M52CH = value;}
+		}
+		public string M20VID
+		{
+			get{return m_M20VID;}
+			set{m_M20VID = value;}
+		}
+		public string M52EN 
+		{
+			get{return m_M52EN;}
+			set{m_M52EN = value;}
+		}
+		public string M52LI 
+		{
+			get{return m_M52LI;}
+			set{m_M52LI = value;}
+		}
+		public string P83WON 
+		{
+			get{return m_P83WON;}
+			set{m_P83WON = value;}
+		}
+		public string BOOKDATE 
+		{
+			get{return m_BOOKDATE;}
+			set{m_BOOKDATE = value;}
+		}
+		public string M20STS 
+		{
+			get{return m_M20STS;}
+			set{m_M20STS = value;}
+		}
+		public string P2BRN 
+		{
+			get{return m_P2BRN;}
+			set{m_P2BRN = value;}
+		}
+		public string M5INCO 
+		{
+			get{return m_M5INCO;}
+			set{m_M5INCO = value;}
+		}
+		public string P0MOBE 
+		{
+			get{return m_P0MOBE;}
+			set{m_P0MOBE = value;}
+		}
+
+		#endregion
+		#region "Save Data"
+		public bool  SaveHMMS20(string parmRequestNO)
+		{
+//			string WrkDate = WorkDate() ;
+//
+	
+			m_UdpDate = Convert.ToUInt32(DateTime.Now.Date.ToString("yyMMdd"));
+			m_UdpTime = Convert.ToUInt32(DateTime.Now.ToString("HHmmss"));
+			UInt64 ContractNo = 0 ;
+			string strContract = "" ;
+			try
+			{
+				
+				ContractNo = Convert.ToUInt64(Convert.ToDouble(m_M20CNTSTR)) ;
+				strContract = Convert.ToString(ContractNo) ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+			iDB2Command Appcmd = new iDB2Command();
+			try
+			{
+				Appcmd.CommandText = String.Format("INSERT INTO  {0}.HMMS20   (M20RST, M20RQN, M20BRN, M20CNT, M20RQD, "+
+					" M20RQT, M20RQP, M20RQU, M20RQW, M20TYP, "+
+					" M20STS, M20REA, M20VID, M20ICD, M20AUT, "+
+					" M20ADT, M20ATM, M20TTL, M20NAM, M20SUR, "+
+					" M20TEL, M20AD1, M20AD2, M20TAM, M20AUM, "+
+					" M20PRO, M20ZIP, M20REL, M20ASD, M20FCR, "+
+					" M20FCT, M20GST, M20RDT, M20RTM, M20RUS, "+
+					" M20RWS, M20UPD, M20UPT, M20PGM, M20USR, "+
+					" M20WKS  ) Values (@M20RST, @M20RQN, @M20BRN, "+
+					" @M20CNT, @M20RQD, "+
+					" @M20RQT, @M20RQP, @M20RQU, @M20RQW, @M20TYP, "+
+					" @M20STS, @M20REA, @M20VID, @M20ICD, @M20AUT, "+
+					" @M20ADT, @M20ATM, @M20TTL, @M20NAM, @M20SUR, "+
+					" @M20TEL, @M20AD1, @M20AD2, @M20TAM, @M20AUM, "+
+					" @M20PRO, @M20ZIP, @M20REL, @M20ASD, @M20FCR, "+
+					" @M20FCT, @M20GST, @M20RDT, @M20RTM, @M20RUS, "+
+					" @M20RWS, @M20UPD, @M20UPT, @M20PGM, @M20USR, "+
+					" @M20WKS  ) ",m_Lib); 
+
+				Appcmd.Parameters.Add("@M20RST", "GB");  // Request Status = "GB"
+				Appcmd.Parameters.Add("@M20RQN", parmRequestNO); // Request NO
+				Appcmd.Parameters.Add("@M20BRN", this.m_P2BRN ); // Branch
+				Appcmd.Parameters.Add("@M20CNT", this.m_M20CNTSTR ); // Contract No
+				Appcmd.Parameters.Add("@M20RQD", this.m_M20RQD ); // Request Date = 490630
+				Appcmd.Parameters.Add("@M20RQT", 900000); // Request Time = 900000
+				Appcmd.Parameters.Add("@M20RQP", "REQWEB"); // Request Porgram
+				Appcmd.Parameters.Add("@M20RQU",  m_M20RQU); // Requester
+				Appcmd.Parameters.Add("@M20RQW", "PC2181"); //Request Wrk Station
+				Appcmd.Parameters.Add("@M20TYP", this.m_M20TYP ); // Request Type
+				Appcmd.Parameters.Add("@M20STS", this.m_M20STS ); //Request WO Status
+				Appcmd.Parameters.Add("@M20REA", this.m_M20REA ); // Reason Code
+				Appcmd.Parameters.Add("@M20VID", this.m_M20VID ) ; //Vendor ID
+				Appcmd.Parameters.Add("@M20ICD", this.m_M5INCO ) ; // Insurance ID
+				Appcmd.Parameters.Add("@M20AUT", this.m_M20AUT ) ; // Authoriz User
+				Appcmd.Parameters.Add("@M20ADT", this.m_M20ADT ); // Approved date
+				Appcmd.Parameters.Add("@M20ATM", this.m_M20ATM ); // Approved Time
+				Appcmd.Parameters.Add("@M20TTL", this.m_P0TITC ); // Title Code
+				Appcmd.Parameters.Add("@M20NAM", this.m_P0TNME ); // Name
+				Appcmd.Parameters.Add("@M20SUR", this.m_P0TSUR ); // Surname
+				Appcmd.Parameters.Add("@M20TEL", this.m_P0MOBE ); // Tel.
+				Appcmd.Parameters.Add("@M20AD1", this.m_ADDRESS1 );// Address1
+				Appcmd.Parameters.Add("@M20AD2", this.m_ADDRESS2 ); // Address2
+				Appcmd.Parameters.Add("@M20TAM", this.m_P0TAMC ); // Tambol Code
+				Appcmd.Parameters.Add("@M20AUM", this.m_P0AMPC ); // Amphur Code
+				Appcmd.Parameters.Add("@M20PRO", this.m_P0PROC ); // Province Code
+				Appcmd.Parameters.Add("@M20ZIP", this.m_P0ZIPC ); // Zip Code
+				Appcmd.Parameters.Add("@M20REL", "16" ); // Relation
+				Appcmd.Parameters.Add("@M20ASD", m_M20ASD);
+				Appcmd.Parameters.Add("@M20FCR", m_M20FCR ); // FCR Staff
+				Appcmd.Parameters.Add("@M20FCT", m_M20FCT ); // FCR Team
+				Appcmd.Parameters.Add("@M20GST","Y" ); // Get Result Status
+				Appcmd.Parameters.Add("@M20RDT", 490630 ); // Result Date
+				Appcmd.Parameters.Add("@M20RTM", 900000 ); // Result Time
+				Appcmd.Parameters.Add("@M20RUS", "TANISA" ); // Result by
+				Appcmd.Parameters.Add("@M20RWS", "PC2181" ); //Result Wrk Station
+				Appcmd.Parameters.Add("@M20USR",m_User);   //
+				Appcmd.Parameters.Add("@M20UPD",m_UdpDate);
+				Appcmd.Parameters.Add("@M20UPT",m_UdpTime);
+				Appcmd.Parameters.Add("@M20WKS", "UPLOAD");  
+				Appcmd.Parameters.Add("@M20PGM", "UPLOAD");  
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+						
+			int affectedRows = -1;
+			bool success = false ;
+
+			try
+			{
+				affectedRows = m_da400.ExecuteNonQuery(Appcmd); 
+				if (affectedRows > 0)
+					//success = SaveHMMS20H(RQNNO) ;
+					success = true ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+			//if (success)
+			return (success) ;
+				
+				
+		}
+
+		public bool  SaveHMMS21(string parmRequestNO)
+		{
+			//			string WrkDate = WorkDate() ;
+			//
+	
+			m_UdpDate = Convert.ToUInt32(DateTime.Now.Date.ToString("yyMMdd"));
+			m_UdpTime = Convert.ToUInt32(DateTime.Now.ToString("HHmmss"));
+			UInt64 ContractNo = 0 ;
+			string strContract = "" ;
+			try
+			{
+				
+				ContractNo = Convert.ToUInt64(Convert.ToDouble(m_M20CNTSTR)) ;
+				strContract = Convert.ToString(ContractNo) ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+			iDB2Command Appcmd = new iDB2Command();
+			try
+			{
+				Appcmd.CommandText = String.Format("INSERT INTO  {0}.HMMS21   ( "+
+					" M21RQN, M21CNT, M21BRN, M21ICD, M21BDT, "+
+					" M21GBD, M21WON, M21QUA, M21STP, M21STC, "+
+					" M21UPD, M21UPT, M21PGM, M21USR, M21WKS, "+
+					" M21DEV, M21VER ) "+
+					" Values ( @M21RQN, @M21CNT, @M21BRN, @M21ICD, @M21BDT, "+
+					" @M21GBD, @M21WON, @M21QUA, @M21STP, @M21STC, "+
+					" @M21UPD, @M21UPT, @M21PGM, @M21USR, @M21WKS, "+
+					" @M21DEV, @M21VER ) ",m_Lib); 
+
+				Appcmd.Parameters.Add("@M21RQN", parmRequestNO);  // Request No
+				Appcmd.Parameters.Add("@M21BRN", this.m_P2BRN ); // Branch
+				Appcmd.Parameters.Add("@M21CNT", this.m_M20CNTSTR ); // Contract No
+				Appcmd.Parameters.Add("@M21ICD", this.m_M5INCO); // Insurance Code
+				Appcmd.Parameters.Add("@M21BDT", this.BOOKDATE); // Booking Date
+				Appcmd.Parameters.Add("@M21GBD", this.m_M21GBD); // Getback Date
+				Appcmd.Parameters.Add("@M21WON", this.m_P83WON); // WO No
+				Appcmd.Parameters.Add("@M21QUA", this.m_M21QUA); //Quality
+				Appcmd.Parameters.Add("@M21STP", this.m_M21STP); // Start Price
+				Appcmd.Parameters.Add("@M21STC", this.m_M21STC); // Storage
+				Appcmd.Parameters.Add("@M21DEV", this.m_M21DEV) ; // Delivery Date
+				Appcmd.Parameters.Add("@M21VER", "Y") ; //
+				Appcmd.Parameters.Add("@M21USR",m_User);   //
+				Appcmd.Parameters.Add("@M21UPD",m_UdpDate);
+				Appcmd.Parameters.Add("@M21UPT",m_UdpTime);
+				Appcmd.Parameters.Add("@M21WKS", "UPLOAD");  
+				Appcmd.Parameters.Add("@M21PGM", "UPLOAD");  
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+						
+			int affectedRows = -1;
+			bool success = false ;
+
+			try
+			{
+				affectedRows = m_da400.ExecuteNonQuery(Appcmd); 
+				if (affectedRows > 0)
+					//success = SaveHMMS20H(RQNNO) ;
+					success = true ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+			//if (success)
+			return (success) ;
+				
+				
+		}
+
+		//---------
+		public bool  SaveHMMD21(string parmRequestNO,string parmStrCode, string flagCode, string flagValue)
+		{
+			m_UdpDate = Convert.ToUInt32(DateTime.Now.Date.ToString("yyMMdd"));
+			m_UdpTime = Convert.ToUInt32(DateTime.Now.ToString("HHmmss"));
+			UInt64 ContractNo = 0 ;
+			string strContract = "" ;
+			string orgCode = "" ;
+			string orgValue = "" ;
+			if(parmStrCode == "101" ||parmStrCode == "102" ||parmStrCode == "103")
+			{
+				orgCode = flagCode ;
+				orgValue = "" ;
+			}
+			else if (parmStrCode == "104" ||parmStrCode == "105" || parmStrCode == "106")
+			{
+				orgCode = "";
+				orgValue = flagValue ;
+			}
+			try
+			{
+				ContractNo = Convert.ToUInt64(Convert.ToDouble(m_M20CNTSTR)) ;
+				strContract = Convert.ToString(ContractNo) ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+			iDB2Command Appcmd = new iDB2Command();
+			try
+			{
+				Appcmd.CommandText = String.Format("INSERT INTO  {0}.HMMD21   ( "+
+					" D21RQN, D21CNT, D21CDE, D21COR, D21OCD, "+
+					" D21ORG, D21UPD, D21UPT, D21PGM, D21USR, "+
+					" D21WKS ) "+
+					" Values ( @D21RQN, @D21CNT, @D21CDE, @D21COR, @D21OCD, "+
+					" @D21ORG, @D21UPD, @D21UPT, @D21PGM, @D21USR, "+
+					" @D21WKS ) ",m_Lib); 
+
+				Appcmd.Parameters.Add("@D21RQN", parmRequestNO);  // Request No
+				Appcmd.Parameters.Add("@D21CNT", this.m_M20CNTSTR ); // Contract No
+				Appcmd.Parameters.Add("@D21CDE", parmStrCode); //  Body Code
+				Appcmd.Parameters.Add("@D21COR",  "Y");  // Correct
+				Appcmd.Parameters.Add("@D21OCD",  orgCode); // Original Code
+				Appcmd.Parameters.Add("@D21ORG",  orgValue); // Original Value
+				Appcmd.Parameters.Add("@D21USR",m_User);   //
+				Appcmd.Parameters.Add("@D21UPD",m_UdpDate);
+				Appcmd.Parameters.Add("@D21UPT",m_UdpTime);
+				Appcmd.Parameters.Add("@D21WKS", "UPLOAD");  
+				Appcmd.Parameters.Add("@D21PGM", "UPLOAD");  
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+						
+			int affectedRows = -1;
+			bool success = false ;
+
+			try
+			{
+				affectedRows = m_da400.ExecuteNonQuery(Appcmd); 
+				if (affectedRows > 0)
+					success = true ;
+			}
+			catch(Exception ex)
+			{
+				m_LastError = ex.Message;
+				Debug.WriteLine(ex.Message);
+			}
+		
+			return (success) ;
+				
+		}
+
+		//-----------
+
+
+		#endregion
+
+		public string GetExcelSheetNames(string excelFile)
+		{
+			OleDbConnection objConn = null;
+			System.Data.DataTable dt = null;
+
+			try
+			{
+				// Connection String. Change the excel file to the file you
+				// will search.
+				String connString = "Provider=Microsoft.Jet.OLEDB.4.0;" + 
+					"Data Source=" + excelFile + ";Extended Properties=Excel 8.0;";
+				// Create connection object by using the preceding connection string.
+				objConn = new OleDbConnection(connString);
+				// Open connection with the database.
+				objConn.Open();
+				// Get the data table containg the schema guid.
+				dt = objConn.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
+ 
+				if(dt == null)
+				{
+					return null;
+				}
+
+				string excelSheets = "" ; //new String[dt.Rows.Count];
+				
+				int i = 0;
+
+				// Add the sheet name to the string array.
+				foreach(DataRow row in dt.Rows)
+				{
+					excelSheets = row["TABLE_NAME"].ToString();
+					i++;
+				}
+
+				// Loop through all of the sheets if you want too...
+				for(int j=0; j < excelSheets.Length; j++)
+				{
+					// Query each excel sheet.
+				}
+
+				return excelSheets;
+			}
+			catch(Exception ex)
+			{
+				return null;
+			}
+			finally
+			{
+				// Clean up.
+				if(objConn != null)
+				{
+					objConn.Close();
+					objConn.Dispose();
+				}
+				if(dt != null)
+				{
+					dt.Dispose();
+				}
+			}
+		}
+
+	}
+}

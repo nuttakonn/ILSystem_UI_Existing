@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DaliyApplicationNew" targetNamespace="http://tempuri.org/DaliyApplicationNew.xsd" xmlns:mstns="http://tempuri.org/DaliyApplicationNew.xsd" xmlns="http://tempuri.org/DaliyApplicationNew.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DaliyApplicationNew" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtListData">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="APP_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="TYPE" type="xs:string" minOccurs="0" />
+              <xs:element name="APPROVE_DATE" type="xs:string" minOccurs="0" />
+              <xs:element name="CONTRACT" type="xs:string" minOccurs="0" />
+              <xs:element name="VENDOR" type="xs:string" minOccurs="0" />
+              <xs:element name="LOAN_AMT" type="xs:string" minOccurs="0" />
+              <xs:element name="DOWN" type="xs:string" minOccurs="0" />
+              <xs:element name="CONT_AMT" type="xs:string" minOccurs="0" />
+              <xs:element name="KEY_IN" type="xs:string" minOccurs="0" />
+              <xs:element name="TO_USER" type="xs:string" minOccurs="0" />
+              <xs:element name="TH_USER" type="xs:string" minOccurs="0" />
+              <xs:element name="TM_USER" type="xs:string" minOccurs="0" />
+              <xs:element name="TE_USER" type="xs:string" minOccurs="0" />
+              <xs:element name="INT_JUDG" type="xs:string" minOccurs="0" />
+              <xs:element name="KES_JUDG" type="xs:string" minOccurs="0" />
+              <xs:element name="CREDIT" type="xs:string" minOccurs="0" />
+              <xs:element name="RESULT" type="xs:string" minOccurs="0" />
+              <xs:element name="TCL" type="xs:string" minOccurs="0" />
+              <xs:element name="TEL_TYPE" type="xs:string" minOccurs="0" />
+              <xs:element name="SIGN" type="xs:string" minOccurs="0" />
+              <xs:element name="NAME" type="xs:string" minOccurs="0" />
+              <xs:element name="CLBRN" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ds_Report" targetNamespace="http://tempuri.org/dtPreview.xsd" xmlns:mstns="http://tempuri.org/dtPreview.xsd" xmlns="http://tempuri.org/dtPreview.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ds_Report" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="ds_Report" msprop:Generator_UserDSName="ds_Report">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtPreview" msprop:Generator_TableClassName="dtPreviewDataTable" msprop:Generator_TableVarName="tabledtPreview" msprop:Generator_TablePropName="dtPreview" msprop:Generator_RowDeletingName="dtPreviewRowDeleting" msprop:Generator_RowChangingName="dtPreviewRowChanging" msprop:Generator_RowEvHandlerName="dtPreviewRowChangeEventHandler" msprop:Generator_RowDeletedName="dtPreviewRowDeleted" msprop:Generator_UserTableName="dtPreview" msprop:Generator_RowChangedName="dtPreviewRowChanged" msprop:Generator_RowEvArgName="dtPreviewRowChangeEvent" msprop:Generator_RowClassName="dtPreviewRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BRANCH_x0020_CODE" msprop:Generator_ColumnVarNameInTable="columnBRANCH_CODE" msprop:Generator_ColumnPropNameInRow="BRANCH_CODE" msprop:Generator_ColumnPropNameInTable="BRANCH_CODEColumn" msprop:Generator_UserColumnName="BRANCH CODE" type="xs:string" minOccurs="0" />
+              <xs:element name="BRANCH_x0020_NAME" msprop:Generator_ColumnVarNameInTable="columnBRANCH_NAME" msprop:Generator_ColumnPropNameInRow="BRANCH_NAME" msprop:Generator_ColumnPropNameInTable="BRANCH_NAMEColumn" msprop:Generator_UserColumnName="BRANCH NAME" type="xs:string" minOccurs="0" />
+              <xs:element name="Status" msprop:Generator_ColumnVarNameInTable="columnStatus" msprop:Generator_ColumnPropNameInRow="Status" msprop:Generator_ColumnPropNameInTable="StatusColumn" msprop:Generator_UserColumnName="Status" type="xs:string" minOccurs="0" />
+              <xs:element name="REASON_x0020_CODE" msprop:Generator_ColumnVarNameInTable="columnREASON_CODE" msprop:Generator_ColumnPropNameInRow="REASON_CODE" msprop:Generator_ColumnPropNameInTable="REASON_CODEColumn" msprop:Generator_UserColumnName="REASON CODE" type="xs:string" minOccurs="0" />
+              <xs:element name="DESCRIPTION" msprop:Generator_ColumnVarNameInTable="columnDESCRIPTION" msprop:Generator_ColumnPropNameInRow="DESCRIPTION" msprop:Generator_ColumnPropNameInTable="DESCRIPTIONColumn" msprop:Generator_UserColumnName="DESCRIPTION" type="xs:string" minOccurs="0" />
+              <xs:element name="CASE" msprop:Generator_ColumnVarNameInTable="columnCASE" msprop:Generator_ColumnPropNameInRow="CASE" msprop:Generator_ColumnPropNameInTable="CASEColumn" msprop:Generator_UserColumnName="CASE" type="xs:string" minOccurs="0" />
+              <xs:element name="LOANT_x0020_AMOUNT" msprop:Generator_ColumnVarNameInTable="columnLOANT_AMOUNT" msprop:Generator_ColumnPropNameInRow="LOANT_AMOUNT" msprop:Generator_ColumnPropNameInTable="LOANT_AMOUNTColumn" msprop:Generator_UserColumnName="LOANT AMOUNT" type="xs:string" minOccurs="0" />
+              <xs:element name="PERCENT_x0020_LOAN" msprop:Generator_ColumnVarNameInTable="columnPERCENT_LOAN" msprop:Generator_ColumnPropNameInRow="PERCENT_LOAN" msprop:Generator_ColumnPropNameInTable="PERCENT_LOANColumn" msprop:Generator_UserColumnName="PERCENT LOAN" type="xs:string" minOccurs="0" />
+              <xs:element name="CONTRACT_x0020_AMOUNT" msprop:Generator_ColumnVarNameInTable="columnCONTRACT_AMOUNT" msprop:Generator_ColumnPropNameInRow="CONTRACT_AMOUNT" msprop:Generator_ColumnPropNameInTable="CONTRACT_AMOUNTColumn" msprop:Generator_UserColumnName="CONTRACT AMOUNT" type="xs:string" minOccurs="0" />
+              <xs:element name="PERCENT_x0020_CONTRACT" msprop:Generator_ColumnVarNameInTable="columnPERCENT_CONTRACT" msprop:Generator_ColumnPropNameInRow="PERCENT_CONTRACT" msprop:Generator_ColumnPropNameInTable="PERCENT_CONTRACTColumn" msprop:Generator_UserColumnName="PERCENT CONTRACT" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
